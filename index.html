@@ -8,12 +8,11 @@
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/">OfByFor<span>.</span>Party</a>
     <span class="idline">Kevin Bell, Justice of the Peace · District 11, Crawford County, AR</span>
-    <nav class="top"><a href="/#numbers">The numbers</a><a href="/#y2027">2027</a><a href="/#signup">Sign up</a></nav>
+    <nav class="top"><a href="/#numbers">The numbers</a><a href="/map">Map</a><a href="/#y2027">2027</a><a href="/#signup">Sign up</a></nav>
   </div>
   <div class="paidbar"><div class="wrap">Constituent outreach for District 11 homeowners. Paid for and maintained personally by Kevin Bell. No county funds, email, or equipment used. Not an official Crawford County government website.</div></div>
 </header>
@@ -88,7 +87,23 @@
     <div class="stat"><div class="num">1,614</div><div class="lbl">residential parcels</div><p class="exp">Homes and residential lots, the properties hit hardest in 2023.</p></div>
     <div class="stat"><div class="num">1,302 / 867</div><div class="lbl">inside Alma / outside city limits</div><p class="exp">The district spans both the city and unincorporated areas.</p></div>
   </div>
-  <div class="mapslot"><div><b>Parcel map: coming in a later version.</b><br>An interactive District 11 parcel map is built and ready to add here once it's approved.</div></div>
+  <div class="mapcard">
+    <img src="/map/preview.svg" alt="Map of Justice of the Peace District 11 in Crawford County, Arkansas, with parcel types and Alma city limits" width="1342" height="1000">
+    <div class="copy">
+      <h3>Look up your property</h3>
+      <p>Search any District 11 address or parcel number. You'll see whether it's inside Alma city limits, the property class, and the public appraised and assessed values.</p>
+      <ul>
+        <li>2,169 parcels, color-coded by type</li>
+        <li>District 11 and Alma city-limit lines</li>
+        <li>Owner names are not shown</li>
+      </ul>
+      <form class="map-searchbar" action="/map" method="get">
+        <input type="search" name="q" placeholder="Address or parcel number" aria-label="Search the District 11 map">
+        <button type="submit">Find</button>
+      </form>
+      <p style="margin:14px 0 0"><a class="btn btn-red" href="/map">Open the interactive map</a></p>
+    </div>
+  </div>
 </div></section>
 
 <section class="alt" id="who"><div class="wrap">
