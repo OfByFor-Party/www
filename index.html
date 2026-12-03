@@ -147,11 +147,15 @@
         <details><summary>Is this an official county website?</summary><p>No. This is constituent outreach from Kevin Bell, Justice of the Peace for District 11. It is paid for and maintained personally. No county funds, email, or equipment are used. For official records, contact the Crawford County Assessor or County Clerk.</p></details>
       </div>
     </div>
-    <form id="signupform" novalidate>
+    <form id="signupform" novalidate style="position:relative">
       <input type="hidden" name="consent_version" id="consent_version" value="d11-tcpa-v1-2026-12-03">
       <input type="hidden" name="timestamp_utc" id="timestamp_utc" value="">
       <input type="hidden" name="email_opt_in" id="email_opt_in" value="false">
       <input type="hidden" name="sms_opt_in" id="sms_opt_in" value="false">
+      <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
       <div class="grid2">
         <div><label class="f" for="name">Name <span class="req">*</span></label><input type="text" id="name" name="name" required autocomplete="name"></div>
         <div><label class="f" for="email">Email <span class="req">*</span></label><input type="email" id="email" name="email" required autocomplete="email"></div>
@@ -207,6 +211,17 @@
     setAudit();
     document.querySelector('label[for="phone"] small').textContent=smsBox.checked?'(required for text messages)':'(required only if you opt in to text messages)';
   });
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbxV5W45lGIv2KOKfJBTJeMWQYSKjZefq_G6Bczqvuz_CEw4rzEGZGICY5VHGy6VHwMlwQ/exec';
+  var btn=form.querySelector('button[type="submit"]');
+  function getIp(){
+    return new Promise(function(resolve){
+      var done=false;
+      var t=setTimeout(function(){ if(!done){ done=true; resolve(''); } },1500);
+      fetch('https://api.ipify.org?format=json').then(function(r){ return r.json(); }).then(function(d){
+        if(!done){ done=true; clearTimeout(t); resolve((d&&d.ip)||''); }
+      }).catch(function(){ if(!done){ done=true; clearTimeout(t); resolve(''); } });
+    });
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     setAudit();
@@ -229,14 +244,31 @@
       email:em.value.trim(),
       property:document.getElementById('addr').value.trim(),
       phone:phone.value.trim(),
-      updates_2023:document.getElementById('updates_2023').checked,
-      reminders_2027:document.getElementById('reminders_2027').checked,
-      email_opt_in:emailBox.checked,
-      sms_opt_in:smsBox.checked,
+      updates_2023:document.getElementById('updates_2023').checked?'true':'false',
+      reminders_2027:document.getElementById('reminders_2027').checked?'true':'false',
+      email_opt_in:emailBox.checked?'true':'false',
+      sms_opt_in:smsBox.checked?'true':'false',
       consent_version:document.getElementById('consent_version').value,
-      timestamp_utc:document.getElementById('timestamp_utc').value
+      website:(document.getElementById('website')&&document.getElementById('website').value)||''
     };
-    m.textContent='Thanks. The online signup list is not connected yet, so this form did not store your information. To get on the list now, email crawfordjp11@gmail.com or call 479-310-5809.';
+    var prev=btn.textContent;
+    btn.disabled=true;
+    btn.textContent='Sending…';
+    m.textContent='Sending…';
+    getIp().then(function(ip){
+      if(ip) payload.ip=ip;
+      return fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(payload)});
+    }).then(function(){
+      form.reset();
+      setAudit();
+      document.querySelector('label[for="phone"] small').textContent='(required only if you opt in to text messages)';
+      m.textContent="Thanks. You're on the list. We'll only contact you about the updates you chose.";
+    }).catch(function(){
+      m.textContent='Something went wrong and your signup was not saved. Email crawfordjp11@gmail.com or call 479-310-5809 to get on the list.';
+    }).then(function(){
+      btn.disabled=false;
+      btn.textContent=prev;
+    });
   });
 })();
 </script>
