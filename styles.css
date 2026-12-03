@@ -94,3 +94,70 @@ header.top .idline{font-size:13px;color:#c9d6ea}
 footer .footgrid{display:grid;grid-template-columns:1.4fr .8fr;gap:24px}
 footer .footcontact a{color:#fff;font-weight:700}
 @media (max-width:620px){footer .footgrid{grid-template-columns:1fr}header.top .idline{width:100%}}
+
+/* District 11 map page + homepage map card */
+body.mapbody{display:flex;flex-direction:column;min-height:100dvh;background:#edf1f6}
+body.mapbody footer{margin-top:0}
+body.mapbody .paidbar{font-size:12.5px;line-height:1.35;padding:6px 0}
+.map-intro{padding:16px 0 12px;background:#fff;border-bottom:1px solid var(--line)}
+.map-intro h1{font-size:clamp(22px,2.8vw,32px);margin:0 0 6px}
+.map-intro .intro{margin:0 0 10px;max-width:800px}
+@media (min-width:901px){
+  .map-intro{padding:14px 0 10px}
+  .map-intro .wrap{display:grid;grid-template-columns:1fr minmax(340px,42%);gap:12px 28px;align-items:end}
+  .map-intro .eyebrow{grid-column:1;grid-row:1}
+  .map-intro h1{grid-column:1;grid-row:2;margin:0}
+  .map-intro .intro{grid-column:1;grid-row:3;margin:4px 0 0;font-size:15.5px}
+  .map-intro #searchform{grid-column:2;grid-row:2/4;align-self:end;margin:0}
+  .map-intro #mapstatus{grid-column:1/-1;grid-row:4;margin-top:6px}
+}
+.map-searchbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.map-searchbar input{flex:1;min-width:220px;font-size:16px;padding:11px 14px;border:1.5px solid #c5cfdd;border-radius:9px}
+.map-searchbar button{font-weight:700;font-size:16px;padding:11px 18px;border:0;border-radius:9px;background:var(--red);color:#fff;cursor:pointer}
+.map-searchbar button:hover{background:var(--red2)}
+#mapstatus{font-size:14px;color:var(--muted);min-height:1.2em;margin-top:6px}
+#mapstatus em{color:var(--red);font-style:normal;font-weight:700}
+.map-shell{position:relative;flex:1 1 auto;min-height:420px;height:calc(100dvh - 17rem);background:#d9e1ea}
+#d11map{height:100%;width:100%}
+.map-note{font-size:13px;color:var(--muted);padding:10px 0 18px}
+@media (max-width:800px){
+  body.mapbody .idline{display:none}
+  body.mapbody .paidbar{font-size:11.5px;padding:5px 0}
+  body.mapbody .paidbar .wrap{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .map-intro{padding:10px 0 8px}
+  .map-intro .intro{display:none}
+  .map-intro h1{font-size:22px;margin-bottom:8px}
+  #mapstatus{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+  .map-shell{min-height:0;height:auto}
+  .pp{max-width:260px;font-size:13px}
+  .pp .src{margin:6px 0 8px}
+  .pp .btn{padding:8px 10px;font-size:13px}
+  .legend{max-width:min(230px,70vw)}
+  .legend.collapsed{min-width:0}
+  .legend.collapsed h4{margin:0}
+  .leaflet-top.leaflet-right .legend{margin-top:8px}
+}
+.leaflet-container{font-family:inherit}
+.pp{min-width:220px;max-width:280px;font-size:14px;line-height:1.45;color:var(--ink)}
+.pp .pid{font-weight:800;font-size:16px;margin-bottom:2px}
+.pp .addr{margin-bottom:8px;color:var(--ink2)}
+.pp .row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e6ebf2;padding:4px 0}
+.pp .row span:last-child{font-weight:700;text-align:right}
+.pp .src{font-size:12px;color:var(--muted);margin:8px 0 10px}
+.pp .btn{display:block;text-align:center;padding:10px 12px;font-size:14px}
+.legend{min-width:210px}
+.legend h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.legend .tg{cursor:pointer;border:1px solid #888;background:#f4f4f4;border-radius:4px;font-size:12px;padding:1px 7px}
+.legend .row{display:flex;align-items:center;margin:3px 0;font-size:13.5px}
+.legend .fillsw{width:18px;height:13px;margin-right:7px;border:1.5px solid;flex:0 0 18px}
+.legend .linesw{width:26px;height:0;margin-right:7px;flex:0 0 26px}
+.legend .note{color:#555;font-size:11px;margin-top:6px;max-width:230px}
+.legend.collapsed .body{display:none}
+.mapcard{display:grid;grid-template-columns:1.15fr .85fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(15,27,45,.04),0 6px 18px rgba(15,27,45,.05)}
+.mapcard img{width:100%;height:100%;object-fit:cover;min-height:280px;display:block;background:#e8eef5}
+.mapcard .copy{padding:28px 26px}
+.mapcard h3{margin:0 0 8px;font-size:24px}
+.mapcard p{margin:0 0 12px;color:var(--ink2);font-size:16px}
+.mapcard ul{margin:0 0 16px;padding-left:18px;color:var(--ink2);font-size:15.5px}
+.mapcard .map-searchbar{margin-top:4px}
+@media (max-width:800px){.mapcard{grid-template-columns:1fr}.mapcard img{min-height:200px;max-height:240px}}
