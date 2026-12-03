@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You're being overcharged on your home and property | OfByFor.Party · Crawford County District 11</title>
+<title>There is a 96% chance your house is overvalued by at least 23% | OfByFor.Party · Crawford County District 11</title>
 <meta name="description" content="Constituent outreach from Kevin Bell, Justice of the Peace, District 11. Plain-English facts about Crawford County's 2023 reappraisal, the Equalization Board, and the 2027 appeal deadline.">
 <link rel="stylesheet" href="/styles.css">
 </head>
@@ -20,7 +20,7 @@
 <section class="hero"><div class="wrap hero-grid">
   <div class="hero-copy">
     <div class="kicker">Constituent outreach · District 11 homeowners</div>
-    <h1>You're being overcharged on your home and property.</h1>
+    <h1>There is a 96% chance your house is overvalued by at least 23%.</h1>
     <p class="sub">Not knowing how the system works, is costing you.</p>
   </div>
   <aside class="hero-person">
@@ -42,7 +42,7 @@
       <p>I want everyone treated fairly and treated the same.</p>
     </div>
     <p class="lead">In 2023 Crawford County reappraised every property. Residential values jumped. The few owners who appealed almost always got a cut. Everyone else got nothing, and the next reappraisal is coming in 2027.</p>
-    <a class="btn btn-red" href="#signup">Get updates &amp; 2027 reminders</a><a class="btn btn-ghost" href="#numbers">See the 2023 numbers</a>
+    <a class="btn btn-red" href="#signup">Get updates & 2027 reminders</a><a class="btn btn-ghost" href="#numbers">See the 2023 numbers</a>
   </div>
 </div></section>
 
@@ -67,7 +67,7 @@
   <p class="intro">These come from public records: the State's 2023 ratio study, the county appraisal firm's own figures, and the Equalization Board minutes kept by the County Clerk.</p>
   <div class="stats">
     <div class="stat red"><div class="num">+65%</div><div class="lbl">Residential assessed value jump</div><p class="exp">Countywide, total appraised value rose about 47%, from roughly $2.9 billion to $4.3 billion. Homes went up the most.</p></div>
-    <div class="stat"><div class="num">&lt;3%</div><div class="lbl">of parcels appealed</div><p class="exp">941 Equalization Board decisions out of 33,686 parcels in the county.</p></div>
+    <div class="stat"><div class="num"><3%</div><div class="lbl">of parcels appealed</div><p class="exp">941 Equalization Board decisions out of 33,686 parcels in the county.</p></div>
     <div class="stat red"><div class="num">96.4%</div><div class="lbl">of appeals were lowered</div><p class="exp">885 of the 918 decisions with both values recorded. That's $31.68 million cut from appraised values, about 23.7% on average for each lowered parcel.</p></div>
     <div class="stat"><div class="num">0%</div><div class="lbl">automatic relief</div><p class="exp">Owners who didn't appeal got no adjustment, even though the board lowered nearly every value it reviewed.</p></div>
   </div>
@@ -164,7 +164,7 @@
       <div style="margin-top:16px"><label class="f" for="phone">Mobile number <small>(required only if you opt in to text messages)</small></label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"></div>
       <p style="font-size:15px;font-weight:800;margin:20px 0 0">What should we contact you about?</p>
       <label class="check"><input type="checkbox" name="updates_2023" id="updates_2023" value="yes"><div><b>2023 Challenge Updates</b><span>Let me know if an attorney takes on a challenge to the 2023 reappraisal.</span><em>No lawsuit has been filed. Any 2023 challenge depends on counsel.</em></div></label>
-      <label class="check"><input type="checkbox" name="reminders_2027" id="reminders_2027" value="yes"><div><b>2027 Equalization Board &amp; Appeal Reminders</b><span>Remind me ahead of the July 2027 notices and the August 16, 2027 appeal deadline, and send info on showing up together.</span></div></label>
+      <label class="check"><input type="checkbox" name="reminders_2027" id="reminders_2027" value="yes"><div><b>2027 Equalization Board & Appeal Reminders</b><span>Remind me ahead of the July 2027 notices and the August 16, 2027 appeal deadline, and send info on showing up together.</span></div></label>
       <p style="font-size:15px;font-weight:800;margin:20px 0 0">How should we reach you?</p>
       <label class="check"><input type="checkbox" name="email_opt_in_box" id="email_opt_in_box" value="yes"><div><b>Email updates</b><span>Yes, send me email updates about the topics I checked above. I can opt out at any time.</span></div></label>
       <label class="check sms"><input type="checkbox" name="sms_opt_in_box" id="sms_opt_in_box" value="yes"><div><b>Text message updates</b><span>Yes, I agree to receive recurring automated informational and community update text messages from Crawford County District 11 / OfByFor.party at the mobile number provided. Message frequency varies (up to 4 msgs/month). Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to submit this form or receive emails. View our <a href="/privacy">Privacy Policy</a> and <a href="/terms">SMS Terms</a>.</span></div></label>
@@ -246,31 +246,4 @@
       phone:phone.value.trim(),
       updates_2023:document.getElementById('updates_2023').checked?'true':'false',
       reminders_2027:document.getElementById('reminders_2027').checked?'true':'false',
-      email_opt_in:emailBox.checked?'true':'false',
-      sms_opt_in:smsBox.checked?'true':'false',
-      consent_version:document.getElementById('consent_version').value,
-      website:(document.getElementById('website')&&document.getElementById('website').value)||''
-    };
-    var prev=btn.textContent;
-    btn.disabled=true;
-    btn.textContent='Sending…';
-    m.textContent='Sending…';
-    getIp().then(function(ip){
-      if(ip) payload.ip=ip;
-      return fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:new URLSearchParams(payload)});
-    }).then(function(){
-      form.reset();
-      setAudit();
-      document.querySelector('label[for="phone"] small').textContent='(required only if you opt in to text messages)';
-      m.textContent="Thanks. You're on the list. We'll only contact you about the updates you chose.";
-    }).catch(function(){
-      m.textContent='Something went wrong and your signup was not saved. Email crawfordjp11@gmail.com or call 479-310-5809 to get on the list.';
-    }).then(function(){
-      btn.disabled=false;
-      btn.textContent=prev;
-    });
-  });
-})();
-</script>
-</body>
-</html>
+      email_opt_in:emai[+1104 bytes at .content[1].resource.text]
