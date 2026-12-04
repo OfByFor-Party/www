@@ -4,9 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>District 11 property map | OfByFor.Party · Crawford County</title>
-<meta name="description" content="Interactive map of Justice of the Peace District 11 parcels in Crawford County, Arkansas. Look up an address or parcel number to see class, Alma city limits, and public assessed values.">
+<meta name="description" content="Interactive map of Justice of the Peace District 11 parcels in Crawford County, Arkansas, with outlines of all 13 JP districts. Look up any Crawford County address or parcel number to see its JP district; District 11 parcels also show class, Alma city limits, and public assessed values.">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/map/vendor/leaflet.css">
+<style>
+#districtnotice{display:none;margin-top:8px;padding:9px 12px;border-left:4px solid #0f2a4a;background:#eef3f9;border-radius:6px;font-size:15px;line-height:1.4;color:#0f2a4a}
+#districtnotice.on{display:block}
+#districtnotice a{font-weight:700}
+@media(min-width:900px){.map-intro #districtnotice{grid-column:1/-1;grid-row:5}}
+.dlabel{background:none;border:0}
+.dlabel span{display:inline-block;transform:translate(-50%,-50%);white-space:nowrap;font:700 12px/1.2 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1f3b5c;background:rgba(255,255,255,.82);border:1px solid rgba(31,59,92,.35);border-radius:4px;padding:1px 5px}
+.dlabel.home span{color:#c62828;border-color:rgba(198,40,40,.5)}
+.dlabel.hl span{background:#0f2a4a;color:#fff;border-color:#0f2a4a}
+.viewctl{background:#fff}
+.viewctl button{display:block;width:100%;border:0;border-bottom:1px solid #ccc;background:#fff;font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:7px 9px;cursor:pointer;color:#0f2a4a;text-align:left}
+.viewctl button:last-child{border-bottom:0}
+.viewctl button:hover{background:#f4f4f4}
+</style>
 </head>
 <body class="mapbody">
 <header class="top">
@@ -21,16 +35,17 @@
 <section class="map-intro"><div class="wrap">
   <div class="eyebrow">District 11</div>
   <h1>Look up your property</h1>
-  <p class="intro">Type a street address or parcel number to zoom to your District 11 parcel — city limits, property class, acreage, and public appraised and assessed values. Owner names are not shown.</p>
+  <p class="intro">Type a street address or parcel number to zoom to your District 11 parcel — city limits, property class, acreage, and public appraised and assessed values. Search works for any Crawford County parcel; if it is outside District 11, the map shows its district and Justice of the Peace. Owner names are not shown.</p>
   <form class="map-searchbar" id="searchform" action="/map" method="get">
     <input type="search" id="q" name="q" placeholder="Address or parcel number, e.g. 159 Countryside or 165-00020-000" autocomplete="off" aria-label="Search by address or parcel number">
     <button type="submit">Find my property</button>
   </form>
   <div id="mapstatus">Loading the map…</div>
+  <div id="districtnotice" role="status" aria-live="polite"></div>
 </div></section>
 
-<div class="map-shell"><div id="d11map" role="application" aria-label="Interactive District 11 parcel map"></div></div>
-<div class="wrap"><p class="map-note">Every parcel on this map has its center inside Justice of the Peace District 11. Lines are the official 2021 district boundary and Alma city limits. Values are public CAMA figures from the Arkansas GIS Office parcel layer (published Oct. 1, 2026). This is not a survey and is not a substitute for the county assessor's records.</p></div>
+<div class="map-shell"><div id="d11map" role="application" aria-label="Interactive District 11 parcel map with Crawford County JP district outlines"></div></div>
+<div class="wrap"><p class="map-note">Every parcel shape on this map has its center inside Justice of the Peace District 11. Red and purple lines are the official 2021 District 11 boundary and Alma city limits; gray lines are the other Crawford County JP districts. Address search covers all 37,230 Crawford County parcels and reports each one&rsquo;s JP district (by the parcel&rsquo;s center point); parcel shapes and values are shown for District 11 only. Values are public CAMA figures from the Arkansas GIS Office parcel layer (published Oct. 1, 2026). This is not a survey and is not a substitute for the county assessor's records.</p></div>
 
 <footer><div class="wrap">
   <div class="two">
@@ -45,7 +60,9 @@
       <ol>
         <li>Justice of the Peace district boundary: Arkansas GIS Office JUSTICE_PEACE_DISTRICT layer, matching the Crawford County Election Commission 2021 district map.</li>
         <li>Alma city limits: Arkansas GIS Office MUNICIPAL_BOUNDARY layer (Alma, FIPS 00970).</li>
-        <li>Parcels and assessed values: Arkansas GIS Office PARCEL_POLYGON_CAMP layer for Crawford County, published Oct. 1, 2026. Counts use each parcel's center point. 2,169 unique parcel IDs (1,614 residential, 287 agricultural, 142 commercial, 126 exempt).</li>
+        <li>Parcels and assessed values: Arkansas GIS Office PARCEL_POLYGON_CAMP layer for Crawford County, published Oct. 1, 2026. Counts use each parcel's center point. 2,169 unique District 11 parcel IDs (1,614 residential, 287 agricultural, 142 commercial, 126 exempt).</li>
+        <li>Countywide search and district lines: same PARCEL_POLYGON_CAMP layer (37,230 Crawford County parcel IDs; address, parcel number, and center point only) and the Arkansas GIS Office JUSTICE_PEACE_DISTRICT layer for all 13 Crawford County districts.</li>
+        <li>Justice of the Peace names: <a href="https://www.crawfordcountyar.gov/officials/justices.cshtml" rel="noopener">Crawford County Justices of the Peace page</a>, checked Dec. 4, 2026.</li>
       </ol>
     </div>
   </div>
@@ -59,7 +76,6 @@
               A:{fill:"#3caa3c",stroke:"#1d6b1d",label:"Agricultural"},
               C:{fill:"#2a6ad0",stroke:"#1a3f8a",label:"Commercial"},
               E:{fill:"#8a93a3",stroke:"#4d5563",label:"Exempt"}};
-  var COUNTS={R:1614,A:287,C:142,E:126};
   var TYPES={
     RI:"Residential Improved",RV:"Residential Vacant",RM:"Residential Mixed",
     AI:"Agricultural Improved",AV:"Agricultural Vacant",AM:"Agricultural Mixed",
@@ -67,6 +83,9 @@
     EX:"Exempt",EG:"Exempt (government)",ER:"Exempt (religious)",
     ES:"Exempt (school)",EB:"Exempt (other)"
   };
+  var JP_PAGE="https://www.crawfordcountyar.gov/officials/justices.cshtml";
+  // Shared config: one entry per JP district (see /map/data/districts.json).
+  var CFG=null, HOME="11", HD=null;
   function money(n){
     if(n==null||n===""||isNaN(n)) return "—";
     return "$"+Math.round(Number(n)).toLocaleString("en-US");
@@ -82,23 +101,40 @@
   function norm(s){
     return String(s||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
   }
-  function popupHTML(p){
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});
+  }
+  function fmtInt(n){return Number(n).toLocaleString("en-US");}
+  function distCfg(d){return (CFG&&CFG.districts&&CFG.districts[String(d)])||null;}
+  function jpName(d){var c=distCfg(d);return (c&&c.jp_verified&&c.jp)?c.jp:"";}
+
+  // Popup for a district that has a full parcel layer (District 11 today).
+  function popupHTML(p,d){
+    var dc=distCfg(d)||{};
     var alma=p.alma==1||p.alma==="1"||p.alma===true;
     return '<div class="pp">'+
       '<div class="pid">'+esc(p.id)+'</div>'+
       '<div class="addr">'+esc(p.a||"Address not listed")+'</div>'+
-      '<div class="row"><span>In District 11</span><span>Yes</span></div>'+
-      '<div class="row"><span>Alma city limits</span><span>'+(alma?"Inside Alma":"Outside (unincorporated)")+'</span></div>'+
+      '<div class="row"><span>In District '+esc(d)+'</span><span>Yes</span></div>'+
+      (p.alma!=null?'<div class="row"><span>Alma city limits</span><span>'+(alma?"Inside Alma":"Outside (unincorporated)")+'</span></div>':'')+
       '<div class="row"><span>Property class</span><span>'+esc(typelabel(p.t,p.c))+'</span></div>'+
       '<div class="row"><span>Appraised (market)</span><span>'+money(p.tv)+'</span></div>'+
       '<div class="row"><span>Assessed value</span><span>'+money(p.av)+'</span></div>'+
       '<div class="row"><span>GIS acres</span><span>'+acres(p.ac)+'</span></div>'+
       '<p class="src">Public GIS values (published Oct. 1, 2026). Not a survey. Owner names are not shown.</p>'+
-      '<a class="btn btn-red" href="/#signup">Get 2027 appeal reminders</a>'+
+      (dc.signups?'<a class="btn btn-red" href="'+esc(dc.signup_url||"/#signup")+'">Get 2027 appeal reminders</a>':'')+
     '</div>';
   }
-  function esc(s){
-    return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});
+  // Popup for a search result in a district without a parcel layer.
+  function pointPopupHTML(r){
+    var name=jpName(r.d);
+    return '<div class="pp">'+
+      '<div class="pid">'+esc(r.id)+'</div>'+
+      '<div class="addr">'+esc(r.a||"Address not listed")+'</div>'+
+      '<div class="row"><span>JP district</span><span>District '+esc(r.d)+'</span></div>'+
+      (name?'<div class="row"><span>Justice of the Peace</span><span>'+esc(name)+'</span></div>':'')+
+      '<p class="src">Location is the parcel&rsquo;s center point from public GIS data (published Oct. 1, 2026). This map shows parcel details for District '+esc(HOME)+' only; see the county assessor for values. <a href="'+JP_PAGE+'" target="_blank" rel="noopener">County JP contact list</a>.</p>'+
+    '</div>';
   }
 
   function sizeMap(){
@@ -115,7 +151,13 @@
   sizeMap();
 
   var statusEl=document.getElementById("mapstatus");
+  var noticeEl=document.getElementById("districtnotice");
   function setStatus(html){statusEl.innerHTML=html;}
+  function setNotice(html){
+    noticeEl.innerHTML=html||"";
+    noticeEl.className=html?"on":"";
+    sizeMap();
+  }
 
   var map=L.map("d11map",{zoomControl:true,preferCanvas:true,maxZoom:19});
   window._d11map=map;
@@ -130,35 +172,85 @@
   streets.addTo(map);
   L.control.layers({"Streets":streets,"Satellite":imagery},null,{position:"topright",collapsed:true}).addTo(map);
 
+  map.createPane("county");
+  map.getPane("county").style.zIndex=440;
+  map.getPane("county").style.pointerEvents="none";
   map.createPane("outlines");
   map.getPane("outlines").style.zIndex=450;
   map.getPane("outlines").style.pointerEvents="none";
+  map.createPane("dlabels");
+  map.getPane("dlabels").style.zIndex=460;
+  map.getPane("dlabels").style.pointerEvents="none";
 
   var groups={R:L.layerGroup(),A:L.layerGroup(),C:L.layerGroup(),E:L.layerGroup()};
-  var allLayers=[],index=[];
-  var districtLayer,almaLayer;
+  var allLayers=[],index=[];          // parcels with shapes (home district)
+  var byId={};                         // parcel id -> shape layer entry
+  var districtLayer,almaLayer,countyLayer=null,countyBounds=null;
+  var outlineById={},labelById={};
+  var resultMarker=null,hlDistrict=null;
 
   function styleFeat(f){
     var c=COLORS[f.properties.c]||COLORS.R;
     return {color:c.stroke,weight:0.7,opacity:0.9,fillColor:c.fill,fillOpacity:0.45};
   }
-  function onEach(f,layer){
+  function onEach(f,layer,d){
     var p=f.properties;
-    layer.bindPopup(function(){return popupHTML(p);},{maxWidth:300,autoPanPadding:[48,48],className:"d11popup"});
+    layer.bindPopup(function(){return popupHTML(p,d);},{maxWidth:300,autoPanPadding:[48,48],className:"d11popup"});
     layer.on("mouseover",function(){layer.setStyle({weight:2,fillOpacity:0.7});});
     layer.on("mouseout",function(){layer.setStyle(styleFeat(f));});
     allLayers.push(layer);
-    index.push({
+    var it={
       id:String(p.id||""),
       idn:norm(p.id),
       a:String(p.a||""),
       an:norm(p.a),
+      d:String(d),
       layer:layer,
       feat:f
+    };
+    index.push(it);
+    if(!byId[it.id]) byId[it.id]=it;
+  }
+
+  var OUTLINE_STYLE={color:"#1f3b5c",weight:1.6,opacity:0.75,fill:false,dashArray:null};
+  var OUTLINE_HL={color:"#0f2a4a",weight:4,opacity:1,fill:true,fillColor:"#0f2a4a",fillOpacity:0.07};
+  function clearDistrictHL(){
+    if(hlDistrict&&outlineById[hlDistrict]) outlineById[hlDistrict].setStyle(OUTLINE_STYLE);
+    if(hlDistrict&&labelById[hlDistrict]){var e=labelById[hlDistrict].getElement();if(e)e.classList.remove("hl");}
+    hlDistrict=null;
+  }
+  function highlightDistrict(d){
+    clearDistrictHL();
+    d=String(d);
+    if(d===HOME) return;                 // home district keeps its red line as today
+    if(outlineById[d]){outlineById[d].setStyle(OUTLINE_HL);outlineById[d].bringToFront();}
+    if(labelById[d]){var e=labelById[d].getElement();if(e)e.classList.add("hl");}
+    hlDistrict=d;
+  }
+  function clearResultMarker(){ if(resultMarker){map.removeLayer(resultMarker);resultMarker=null;} }
+
+  function buildCountyOutlines(gj){
+    countyLayer=L.geoJSON(gj,{
+      pane:"county",
+      interactive:false,
+      style:function(f){return OUTLINE_STYLE;},
+      onEachFeature:function(f,layer){outlineById[String(f.properties.d)]=layer;}
+    }).addTo(map);
+    countyBounds=countyLayer.getBounds();
+    gj.features.forEach(function(f){
+      var d=String(f.properties.d), ll=f.properties.lab;
+      if(!ll) return;
+      var m=L.marker(ll,{pane:"dlabels",interactive:false,keyboard:false,
+        icon:L.divIcon({className:"dlabel"+(d===HOME?" home":""),html:"<span>District "+esc(d)+"</span>",iconSize:[0,0]})}).addTo(map);
+      labelById[d]=m;
     });
+    // The home-district label only shows when zoomed out, so the District 11 parcel view looks as before.
+    function homeLabel(){var l=labelById[HOME];if(l)l.setOpacity(map.getZoom()<12?1:0);}
+    map.on("zoomend",homeLabel); homeLabel();
   }
 
   function legendControl(){
+    var counts=(HD&&HD.legend_counts)||{};
     var ctl=L.control({position: window.innerWidth<700 ? "topright" : "bottomright"});
     ctl.onAdd=function(){
       var d=L.DomUtil.create("div","legend leaflet-bar");
@@ -168,11 +260,12 @@
       var html="";
       ["R","A","C","E"].forEach(function(k){
         var c=COLORS[k];
-        html+='<label class="row"><input type="checkbox" data-k="'+k+'" checked> <span class="fillsw" style="background:'+c.fill+';border-color:'+c.stroke+'"></span> '+c.label+" ("+COUNTS[k].toLocaleString()+")</label>";
+        html+='<label class="row"><input type="checkbox" data-k="'+k+'" checked> <span class="fillsw" style="background:'+c.fill+';border-color:'+c.stroke+'"></span> '+c.label+" ("+(counts[k]||0).toLocaleString()+")</label>";
       });
-      html+='<div class="row"><span class="linesw" style="border-top:3px solid #c62828"></span> District 11 boundary</div>';
+      html+='<div class="row"><span class="linesw" style="border-top:3px solid #c62828"></span> District '+esc(HOME)+' boundary</div>';
       html+='<div class="row"><span class="linesw" style="border-top:2.5px dashed #6b21a8"></span> Alma city limits</div>';
-      html+='<div class="note">2,169 unique parcels. Centers inside the 2021 JP District 11 line. Owner names omitted.</div>';
+      if(countyLayer) html+='<div class="row"><span class="linesw" style="border-top:2px solid #1f3b5c"></span> Other JP districts (outline only)</div>';
+      html+='<div class="note">'+fmtInt((HD&&HD.parcel_unique_ids)||0)+' unique parcels. Centers inside the 2021 JP District '+esc(HOME)+' line. Owner names omitted.</div>';
       body.innerHTML=html;
       d.querySelectorAll("input[data-k]").forEach(function(cb){
         cb.addEventListener("change",function(){
@@ -195,6 +288,18 @@
     };
     return ctl;
   }
+  function viewControl(){
+    var ctl=L.control({position: window.innerWidth<700 ? "bottomleft" : "topleft"});
+    ctl.onAdd=function(){
+      var d=L.DomUtil.create("div","viewctl leaflet-bar");
+      d.innerHTML='<button type="button" data-v="home">District '+esc(HOME)+'</button><button type="button" data-v="county">Whole county</button>';
+      L.DomEvent.disableClickPropagation(d);
+      d.querySelector('[data-v="home"]').addEventListener("click",function(){map.fitBounds(districtLayer.getBounds(),{padding:[20,20]});});
+      d.querySelector('[data-v="county"]').addEventListener("click",function(){if(countyBounds)map.fitBounds(countyBounds,{padding:[10,10]});});
+      return d;
+    };
+    return ctl;
+  }
 
   function highlight(layer){
     if(!layer) return;
@@ -206,30 +311,95 @@
     layer.openPopup();
   }
 
+  // ---- Countywide search index (lazy: loaded on first focus/search) ----
+  var countyIdx=null,countyPromise=null,countyFailed=false;
+  function loadCounty(){
+    if(countyPromise) return countyPromise;
+    var ds=Object.keys((CFG&&CFG.districts)||{});
+    countyPromise=Promise.all(ds.map(function(d){
+      var c=CFG.districts[d];
+      if(c.parcels_layer||!c.search_url) return Promise.resolve(null); // shape-layer districts are searched via their layer
+      return fetch(c.search_url).then(function(r){if(!r.ok)throw new Error("search "+d);return r.json();});
+    })).then(function(chunks){
+      var out=[];
+      chunks.forEach(function(ch){
+        if(!ch) return;
+        ch.r.forEach(function(x){
+          out.push({id:x[0],idn:norm(x[0]),a:x[1],an:norm(x[1]),lat:x[2],lon:x[3],d:String(ch.d)});
+        });
+      });
+      countyIdx=out;
+      return out;
+    }).catch(function(e){console.error(e);countyFailed=true;countyIdx=[];return countyIdx;});
+    return countyPromise;
+  }
+  function tiers(list,n,exact,starts,contains){
+    for(var i=0;i<list.length;i++){
+      var it=list[i];
+      if(it.idn===n||it.an===n) exact.push(it);
+      else if(it.idn.indexOf(n)===0||it.an.indexOf(n)===0) starts.push(it);
+      else if((n.length>=3)&&(it.idn.indexOf(n)>=0||it.an.indexOf(n)>=0)) contains.push(it);
+    }
+  }
+
+  function showPointResult(r,total){
+    clearResultMarker();
+    highlightDistrict(r.d);
+    // Set the notice first: it changes the map height, so the zoom and popup come after.
+    var name=jpName(r.d);
+    var msg="This property is in District "+esc(r.d)+"."+(name?" Your Justice of the Peace is "+esc(name)+".":"");
+    setNotice(msg+' <a href="'+JP_PAGE+'" target="_blank" rel="noopener">County JP contact list</a>');
+    var lead=total===1?("Found <strong>"+esc(r.id)+"</strong>"+(r.a?" — "+esc(r.a):"")+"."):
+      ("Found <strong>"+total+"</strong> matching parcels. Showing the closest match, <strong>"+esc(r.id)+"</strong>"+(r.a?" — "+esc(r.a):"")+".");
+    setStatus(lead+" "+msg+(total>1?" Try a more complete address or the full parcel number if this isn’t yours.":""));
+    resultMarker=L.circleMarker([r.lat,r.lon],{radius:9,color:"#0f2a4a",weight:3,fillColor:"#f2b705",fillOpacity:0.95}).addTo(map);
+    var pad=window.innerWidth<700?[10,10]:[48,48];
+    resultMarker.bindPopup(pointPopupHTML(r),{maxWidth:300,autoPanPadding:pad,className:"d11popup"});
+    var mk=resultMarker;
+    map.once("moveend",function(){ if(resultMarker===mk) mk.openPopup(); });
+    map.setView([r.lat,r.lon],14);   // close enough to find the spot, wide enough to see the shaded district
+  }
+
   function search(q){
     q=String(q||"").trim();
     if(!q){setStatus("Type a street address or parcel number.");return;}
     var n=norm(q);
     if(!n){setStatus("Type a street address or parcel number.");return;}
-    var exact=[],starts=[],contains=[];
-    for(var i=0;i<index.length;i++){
-      var it=index[i];
-      if(it.idn===n||it.an===n) exact.push(it);
-      else if(it.idn.indexOf(n)===0||it.an.indexOf(n)===0) starts.push(it);
-      else if((n.length>=3)&&(it.idn.indexOf(n)>=0||it.an.indexOf(n)>=0)) contains.push(it);
-    }
-    var hits=exact.concat(starts,contains);
-    if(!hits.length){
-      setStatus("<em>No matching District 11 parcel.</em> This map only includes parcels whose center is inside District 11. Check the spelling, or try the parcel number from your assessment notice.");
-      return;
-    }
-    highlight(hits[0].layer);
-    if(hits.length===1){
-      var p=hits[0].feat.properties;
-      setStatus("Found <strong>"+esc(p.id)+"</strong>"+(p.a?" — "+esc(p.a):"")+". This parcel’s center is in District 11.");
-    }else{
-      setStatus("Found <strong>"+hits.length+"</strong> matching parcels. Showing the closest match, <strong>"+esc(hits[0].id)+"</strong>"+(hits[0].a?" — "+esc(hits[0].a):"")+". Try a more complete address or the full parcel number if this isn’t yours.");
-    }
+    setStatus("Searching…");
+    loadCounty().then(function(){
+      var hE=[],hS=[],hC=[],cE=[],cS=[],cC=[];
+      tiers(index,n,hE,hS,hC);                 // home district (parcel shapes), same matching as before
+      tiers(countyIdx||[],n,cE,cS,cC);         // rest of the county
+      // Home-district matches keep priority, so District 11 searches behave as before.
+      // An exact match elsewhere outranks a partial home match only when the query has a
+      // house/parcel number (e.g. "345 Westville Rd"), not for a bare street name.
+      var hasNum=/[0-9]/.test(n);
+      var hits=hasNum?hE.concat(cE,hS,hC,cS,cC):hE.concat(hS,hC,cE,cS,cC);
+      setNotice("");
+      clearResultMarker();
+      clearDistrictHL();
+      if(!hits.length){
+        if(countyFailed){
+          setStatus("<em>No matching District 11 parcel.</em> Countywide search did not load; refresh to search all Crawford County parcels. Check the spelling, or try the parcel number from your assessment notice.");
+        }else{
+          setStatus("<em>No matching Crawford County parcel.</em> Check the spelling, or try the parcel number from your assessment notice.");
+        }
+        return;
+      }
+      var top=hits[0];
+      if(top.layer){
+        // Home-district parcel: same behavior as before.
+        highlight(top.layer);
+        if(hits.length===1){
+          var p=top.feat.properties;
+          setStatus("Found <strong>"+esc(p.id)+"</strong>"+(p.a?" — "+esc(p.a):"")+". This parcel’s center is in District "+esc(top.d)+".");
+        }else{
+          setStatus("Found <strong>"+hits.length+"</strong> matching parcels. Showing the closest match, <strong>"+esc(top.id)+"</strong>"+(top.a?" — "+esc(top.a):"")+". Try a more complete address or the full parcel number if this isn’t yours.");
+        }
+      }else{
+        showPointResult(top,hits.length);
+      }
+    });
   }
 
   document.getElementById("searchform").addEventListener("submit",function(e){
@@ -240,39 +410,58 @@
     history.replaceState(null,"",u);
     search(q);
   });
+  document.getElementById("q").addEventListener("focus",function(){ if(CFG) loadCounty(); },{once:true});
 
-  Promise.all([
-    fetch("/map/data/district11.geojson").then(function(r){if(!r.ok)throw new Error("district");return r.json();}),
-    fetch("/map/data/alma.geojson").then(function(r){if(!r.ok)throw new Error("alma");return r.json();}),
-    fetch("/map/data/parcels.geojson").then(function(r){if(!r.ok)throw new Error("parcels");return r.json();})
-  ]).then(function(res){
-    var d11=res[0],alma=res[1],parcels=res[2];
+  function getJSON(url,tag){return fetch(url).then(function(r){if(!r.ok)throw new Error(tag);return r.json();});}
+
+  getJSON("/map/data/districts.json","config").catch(function(e){
+    console.error(e);
+    // Fallback keeps the District 11 map working even if the config fails.
+    return {default_home:"11",districts:{"11":{jp:"Kevin Bell",jp_verified:true,parcels_layer:true,parcels_url:"/map/data/parcels.geojson",outline_url:"/map/data/district11.geojson",
+      extra_outlines:[{url:"/map/data/alma.geojson"}],legend_counts:{R:1614,A:287,C:142,E:126},parcel_unique_ids:2169,signups:true,signup_url:"/#signup"}}};
+  }).then(function(cfg){
+    CFG=cfg;
+    HOME=String((cfg.hosts&&cfg.hosts[location.hostname])||cfg.default_home||"11");
+    HD=distCfg(HOME);
+    var extra=(HD.extra_outlines&&HD.extra_outlines[0])||null;
+    return Promise.all([
+      getJSON(HD.outline_url,"district"),
+      extra?getJSON(extra.url,"alma"):Promise.resolve(null),
+      getJSON(HD.parcels_url,"parcels"),
+      cfg.outlines_url?getJSON(cfg.outlines_url,"outlines").catch(function(e){console.error(e);return null;}):Promise.resolve(null)
+    ]);
+  }).then(function(res){
+    var d11=res[0],alma=res[1],parcels=res[2],county=res[3];
+    if(county) buildCountyOutlines(county);
     districtLayer=L.geoJSON(d11,{
       pane:"outlines",
       interactive:false,
       style:{color:"#c62828",weight:3,opacity:1,fill:false}
     }).addTo(map);
-    almaLayer=L.geoJSON(alma,{
-      pane:"outlines",
-      interactive:false,
-      style:{color:"#6b21a8",weight:2.5,opacity:1,fill:false,dashArray:"7,6"}
-    }).addTo(map);
+    if(alma){
+      almaLayer=L.geoJSON(alma,{
+        pane:"outlines",
+        interactive:false,
+        style:{color:"#6b21a8",weight:2.5,opacity:1,fill:false,dashArray:"7,6"}
+      }).addTo(map);
+    }
 
     // Draw large parcels first (already sorted in the file); group by class.
     L.geoJSON(parcels,{
       style:styleFeat,
       onEachFeature:function(f,layer){
-        onEach(f,layer);
+        onEach(f,layer,HOME);
         var g=groups[f.properties.c];
         if(g) g.addLayer(layer); else groups.R.addLayer(layer);
       }
     });
     Object.keys(groups).forEach(function(k){groups[k].addTo(map);});
     legendControl().addTo(map);
+    if(countyLayer) viewControl().addTo(map);
     sizeMap();
     map.fitBounds(districtLayer.getBounds(),{padding:[20,20]});
 
-    setStatus("Map loaded: 2,169 District 11 parcels. Search an address or parcel number, or click a parcel.");
+    setStatus("Map loaded: "+fmtInt(HD.parcel_unique_ids||0)+" District "+esc(HOME)+" parcels."+(CFG.county_parcels?" Search covers all "+fmtInt(CFG.county_parcels)+" Crawford County parcels.":"")+" Search an address or parcel number, or click a parcel.");
     var params=new URLSearchParams(location.search);
     var q=params.get("q");
     if(q){
