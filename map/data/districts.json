@@ -1,0 +1,237 @@
+{
+ "_about": "Shared map config. One entry per Crawford County Quorum Court (JP) district. To give a district its own parcel map like District 11, build its parcels file with the same fields and set parcels_layer=true, parcels_url, outline_url and legend_counts. 'hosts' picks the home district by hostname (for possible future subdomains such as district10.ofbyfor.party).",
+ "county": "Crawford County, Arkansas",
+ "default_home": "11",
+ "hosts": {
+  "ofbyfor.party": "11",
+  "www.ofbyfor.party": "11"
+ },
+ "outlines_url": "/map/data/districts.geojson",
+ "county_parcels": 37230,
+ "jp_source": {
+  "url": "https://www.crawfordcountyar.gov/officials/justices.cshtml",
+  "checked": "2026-12-04"
+ },
+ "data_dates": {
+  "parcels_cama": "2026-09-14",
+  "parcels_published": "2026-10-01",
+  "districts": "2021 JP districts (Arkansas GIS Office JUSTICE_PEACE_DISTRICT), downloaded 2026-12-04"
+ },
+ "districts": {
+  "1": {
+   "jp": "Robert Kevin Arnold",
+   "jp_verified": true,
+   "contact": {
+    "email": "d1jpkevinarnold@gmail.com",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d01.json",
+   "search_count": 4674,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "2": {
+   "jp": "Lonnie Myers",
+   "jp_verified": true,
+   "contact": {
+    "email": "lonniemyers18@gmail.com",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d02.json",
+   "search_count": 3283,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "3": {
+   "jp": "Morgan R. Morgan",
+   "jp_verified": true,
+   "contact": {
+    "email": "morgan12345@cox.net",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d03.json",
+   "search_count": 1787,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "4": {
+   "jp": "Lloyd Cole",
+   "jp_verified": true,
+   "contact": {
+    "email": "d4jplloydcole@gmail.com",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d04.json",
+   "search_count": 2034,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "5": {
+   "jp": "Brad Martin",
+   "jp_verified": true,
+   "contact": {
+    "email": "bradmartinjp5@gmail.com",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d05.json",
+   "search_count": 2216,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "6": {
+   "jp": "Mark Shaffer",
+   "jp_verified": true,
+   "contact": {
+    "email": "mshaffer@crawfordcountyar.gov",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d06.json",
+   "search_count": 2145,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "7": {
+   "jp": "Kyle Stinchcomb",
+   "jp_verified": true,
+   "contact": {
+    "email": "JP7kstinchcomb@gmail.com",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d07.json",
+   "search_count": 2466,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "8": {
+   "jp": "Tia Woodruff",
+   "jp_verified": true,
+   "contact": {
+    "email": "d8jptiawoodruff@gmail.com",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d08.json",
+   "search_count": 2974,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "9": {
+   "jp": "Jason Cox",
+   "jp_verified": true,
+   "contact": {
+    "email": "d9jpjasoncox@gmail.com",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d09.json",
+   "search_count": 2532,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "10": {
+   "jp": "Jayson Peppas",
+   "jp_verified": true,
+   "contact": {
+    "email": "jpeppas@crawfordcountyar.gov",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d10.json",
+   "search_count": 3032,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "11": {
+   "jp": "Kevin Bell",
+   "jp_verified": true,
+   "contact": {
+    "email": "crawfordjp11@gmail.com",
+    "phone": "479-310-5809",
+    "show_email": true,
+    "source": "site"
+   },
+   "search_url": "/map/data/search/d11.json",
+   "search_count": 2169,
+   "parcels_layer": true,
+   "meetings": true,
+   "signups": true,
+   "text_updates": true,
+   "parcels_url": "/map/data/parcels.geojson",
+   "outline_url": "/map/data/district11.geojson",
+   "extra_outlines": [
+    {
+     "url": "/map/data/alma.geojson",
+     "label": "Alma city limits",
+     "color": "#6b21a8",
+     "weight": 2.5,
+     "dash": "7,6"
+    }
+   ],
+   "legend_counts": {
+    "R": 1614,
+    "A": 287,
+    "C": 142,
+    "E": 126
+   },
+   "parcel_unique_ids": 2169,
+   "signup_url": "/#signup"
+  },
+  "12": {
+   "jp": "Donna Staton",
+   "jp_verified": true,
+   "contact": {
+    "email": "dstaton@crawfordcountyar.gov",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d12.json",
+   "search_count": 3315,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  },
+  "13": {
+   "jp": "Steve Johnson",
+   "jp_verified": true,
+   "contact": {
+    "email": "sjohnson@crawfordcountyar.gov",
+    "show_email": false,
+    "source": "county"
+   },
+   "search_url": "/map/data/search/d13.json",
+   "search_count": 4603,
+   "parcels_layer": false,
+   "meetings": false,
+   "signups": false,
+   "text_updates": false
+  }
+ }
+}
