@@ -1,5 +1,5 @@
 {
- "_about": "Shared map config. One entry per Crawford County Quorum Court (JP) district. To give a district its own parcel map like District 11, build its parcels file with the same fields and set parcels_layer=true, parcels_url, outline_url and legend_counts. 'hosts' picks the home district by hostname (for possible future subdomains such as district10.ofbyfor.party).",
+ "_about": "Shared map config. One entry per Crawford County Quorum Court (JP) district. parcels_layer=true means the district has a parcel shapes file (parcels_url, same fields as District 11: id,a,t,c,av,tv,ac). The home district's parcels load on page open; every other district with parcels_layer=true loads lazily, only when a search lands in it (or the map is zoomed in past parcels_autoload_zoom). Set parcels_layer=false to fall back to a point-only result. 'hosts' picks the home district by hostname (for possible future subdomains such as district10.ofbyfor.party).",
  "county": "Crawford County, Arkansas",
  "default_home": "11",
  "hosts": {
@@ -28,10 +28,21 @@
    },
    "search_url": "/map/data/search/d01.json",
    "search_count": 4674,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d01.geojson",
+   "parcel_features": 4679,
+   "parcel_unique_ids": 4674,
+   "legend_counts": {
+    "R": 1507,
+    "A": 2587,
+    "C": 44,
+    "E": 535,
+    "I": 0,
+    "P": 1
+   }
   },
   "2": {
    "jp": "Lonnie Myers",
@@ -43,10 +54,21 @@
    },
    "search_url": "/map/data/search/d02.json",
    "search_count": 3283,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d02.geojson",
+   "parcel_features": 3283,
+   "parcel_unique_ids": 3283,
+   "legend_counts": {
+    "R": 2285,
+    "A": 761,
+    "C": 91,
+    "E": 143,
+    "I": 0,
+    "P": 3
+   }
   },
   "3": {
    "jp": "Morgan R. Morgan",
@@ -58,10 +80,21 @@
    },
    "search_url": "/map/data/search/d03.json",
    "search_count": 1787,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d03.geojson",
+   "parcel_features": 1787,
+   "parcel_unique_ids": 1787,
+   "legend_counts": {
+    "R": 1614,
+    "A": 84,
+    "C": 55,
+    "E": 33,
+    "I": 0,
+    "P": 1
+   }
   },
   "4": {
    "jp": "Lloyd Cole",
@@ -73,10 +106,21 @@
    },
    "search_url": "/map/data/search/d04.json",
    "search_count": 2034,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d04.geojson",
+   "parcel_features": 2038,
+   "parcel_unique_ids": 2034,
+   "legend_counts": {
+    "R": 1757,
+    "A": 81,
+    "C": 72,
+    "E": 116,
+    "I": 2,
+    "P": 6
+   }
   },
   "5": {
    "jp": "Brad Martin",
@@ -88,10 +132,21 @@
    },
    "search_url": "/map/data/search/d05.json",
    "search_count": 2216,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d05.geojson",
+   "parcel_features": 2245,
+   "parcel_unique_ids": 2216,
+   "legend_counts": {
+    "R": 1989,
+    "A": 7,
+    "C": 122,
+    "E": 94,
+    "I": 0,
+    "P": 4
+   }
   },
   "6": {
    "jp": "Mark Shaffer",
@@ -103,10 +158,21 @@
    },
    "search_url": "/map/data/search/d06.json",
    "search_count": 2145,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d06.geojson",
+   "parcel_features": 2145,
+   "parcel_unique_ids": 2145,
+   "legend_counts": {
+    "R": 1281,
+    "A": 4,
+    "C": 438,
+    "E": 328,
+    "I": 90,
+    "P": 4
+   }
   },
   "7": {
    "jp": "Kyle Stinchcomb",
@@ -118,10 +184,21 @@
    },
    "search_url": "/map/data/search/d07.json",
    "search_count": 2466,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d07.geojson",
+   "parcel_features": 2466,
+   "parcel_unique_ids": 2466,
+   "legend_counts": {
+    "R": 1494,
+    "A": 584,
+    "C": 43,
+    "E": 144,
+    "I": 189,
+    "P": 12
+   }
   },
   "8": {
    "jp": "Tia Woodruff",
@@ -133,10 +210,21 @@
    },
    "search_url": "/map/data/search/d08.json",
    "search_count": 2974,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d08.geojson",
+   "parcel_features": 2977,
+   "parcel_unique_ids": 2974,
+   "legend_counts": {
+    "R": 1679,
+    "A": 743,
+    "C": 134,
+    "E": 413,
+    "I": 1,
+    "P": 4
+   }
   },
   "9": {
    "jp": "Jason Cox",
@@ -148,10 +236,21 @@
    },
    "search_url": "/map/data/search/d09.json",
    "search_count": 2532,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d09.geojson",
+   "parcel_features": 2534,
+   "parcel_unique_ids": 2532,
+   "legend_counts": {
+    "R": 1745,
+    "A": 470,
+    "C": 167,
+    "E": 148,
+    "I": 1,
+    "P": 1
+   }
   },
   "10": {
    "jp": "Jayson Peppas",
@@ -163,10 +262,21 @@
    },
    "search_url": "/map/data/search/d10.json",
    "search_count": 3032,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d10.geojson",
+   "parcel_features": 3034,
+   "parcel_unique_ids": 3032,
+   "legend_counts": {
+    "R": 1513,
+    "A": 1275,
+    "C": 68,
+    "E": 174,
+    "I": 0,
+    "P": 2
+   }
   },
   "11": {
    "jp": "Kevin Bell",
@@ -213,10 +323,21 @@
    },
    "search_url": "/map/data/search/d12.json",
    "search_count": 3315,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d12.geojson",
+   "parcel_features": 3316,
+   "parcel_unique_ids": 3315,
+   "legend_counts": {
+    "R": 1850,
+    "A": 1035,
+    "C": 125,
+    "E": 278,
+    "I": 24,
+    "P": 3
+   }
   },
   "13": {
    "jp": "Steve Johnson",
@@ -228,10 +349,38 @@
    },
    "search_url": "/map/data/search/d13.json",
    "search_count": 4603,
-   "parcels_layer": false,
+   "parcels_layer": true,
    "meetings": false,
    "signups": false,
-   "text_updates": false
+   "text_updates": false,
+   "parcels_url": "/map/data/parcels/d13.geojson",
+   "parcel_features": 4604,
+   "parcel_unique_ids": 4603,
+   "legend_counts": {
+    "R": 1397,
+    "A": 2445,
+    "C": 93,
+    "E": 665,
+    "I": 0,
+    "P": 3
+   }
   }
+ },
+ "parcels_autoload_zoom": 15,
+ "parcel_schema": {
+  "fields": {
+   "id": "parcel number",
+   "a": "address as listed in GIS (may be blank)",
+   "t": "GIS parcel type code",
+   "c": "class letter R/A/C/E/I/P (P = other, e.g. PS)",
+   "av": "assessed value (USD)",
+   "tv": "appraised/total market value (USD)",
+   "ac": "GIS acres"
+  },
+  "reserved_unpopulated": {
+   "pv": "pre-2023 total market value (USD)",
+   "pc": "percent change from pv to tv"
+  },
+  "note": "pv and pc are not in any file yet. The popup shows them only when a parcel feature has them."
  }
 }
